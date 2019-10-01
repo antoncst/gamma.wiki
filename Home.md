@@ -7,6 +7,7 @@ commands:
 default command is --encrypt
 default source_file is 'source'
 default encrypted_file is'encrypted'
+
 Examples:
 gamma   
        encrypt file 'source' to file 'encrypted'
