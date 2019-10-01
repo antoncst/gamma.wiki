@@ -1,0 +1,26 @@
+ block size: 8
+ PMA size (bytes): 48
+ number of PMA elements: 64
+ size of one PMA element (bits): 6
+
+ block size: 16
+ PMA size (bytes): 112
+ number of PMA elements: 128
+ size of one PMA element (bits): 7
+
+ block size: 32
+ PMA size (bytes): 256
+ number of PMA elements: 256
+ size of one PMA element (bits): 8
+
+ block size: 64
+ PMA size (bytes): 576
+ number of PMA elements: 512
+ size of one PMA element (bits): 9
+
+ block size: 128
+ PMA size (bytes): 1280
+ number of PMA elements: 1024
+ size of one PMA element (bits): 10
+
+
