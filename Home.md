@@ -1,0 +1,42 @@
+Welcome to the gamma wiki!
+Usage:
+gamma [-command] [file1] [file2]
+commands:
+-e --encrypt [source_file] [encrypted_file]
+-d --decrypt [encrypted_file] [source_file]
+default command is --encrypt
+default source_file is 'source'
+default encrypted_file is'encrypted'
+Examples:
+gamma   
+       encrypt file 'source' to file 'encrypted'
+gamma -d
+       decrypt file 'encrypted' to file 'source'
+gamma -e example.txt example.crypted
+       encrypt file 'example.txt' to file 'example.crypted'
+gamma -d example.crypted
+       decrypt file 'example.crypted' to file 'source'
+
+    Работа программы.
+    1.
+Программа работает поблочно. Длина блока составляет 64 байта.
+Для генерации случайных чисел замеряются интервалы времени между вводом символов с клавиатуры.
+
+    2. Шифрование.
+Вводится символьный пароль. Формируется блок P, в начале которого идут символы введённого пароля, далее нули.
+Генерируется блок случайных чисел R.
+Вычисляется ключ K = R xor P. К сохраняется в выходной файл.
+Каждый блок входного файла (S) преобразуется в блок выходного файла E. E = S xor R. При этом при каждой итерации блок R преобразуется следующим образом:
+
+Для простоты возьмём длину блока 4 бита: R = r3 r2 r1 r0
+Следующий (преобразованный) R будет иметь вид
+   bit 3       bit 2       bit 1       bit 0
+(r3 xor r0) (r2 xor r3) (r1 xor r2) (r0 xor r1)
+
+
+    3. Дешифрование.
+Вводится символьный пароль P.
+Считывается блок ключа K.
+Вычисляется блок R = K xor P. 
+Каждый блок входного файла (E) преобразуется в блок выходного файла S. S = E xor R.
+Блок R преобразуется таким же образом как в п.2.
