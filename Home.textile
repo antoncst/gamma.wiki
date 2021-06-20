@@ -34,7 +34,7 @@ E - encrypted - зашифрованные данные
 На каждой итерации поблочно происходят слудующие операции:
 -----
 E = S xor R1
-    R1 = LFSR( R1 )
+    R1 = LFSR(R1)
     R1 = MakeConfusion( R1 )
 E = MakeDiffusion( E )
 E = E xor R1
